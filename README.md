@@ -18,8 +18,6 @@ sudo apt install build-essential gcc-multilib grub-pc-bin xorriso qemu-system-x8
 
 ## Building and Running
 
-## Building and Running
-
 1. Clone the repository:
    ```bash
    git clone https://github.com
