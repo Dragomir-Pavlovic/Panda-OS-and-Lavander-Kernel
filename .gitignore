@@ -1,0 +1,14 @@
+# Objective files as i gcc
+*.o
+
+# Compiled kernel and ISO image
+lavander.bin
+panda_os.iso
+
+# Temporary folder for GRUB structure
+isodir/
+
+# Temporary VIM and swap file
+*.swp
+*.swo
+*~
