@@ -12,8 +12,8 @@
 .long CHECKSUM
 .long 0, 0, 0, 0, 0
 .long 0
-.long 800
-.long 600
+.long 1280
+.long 860
 .long 32
 
 .section .bss
