@@ -1,13 +1,24 @@
 ENTRY(_start)
 
 SECTIONS {
-	. = 1M;			/* Kernel start's on 1MB in RAM */
+	. = 2M;			/* Kernel start's on 1MB in RAM */
 
-	.text BLOCK(4K) : ALIGN(4K) {
+	.text : ALIGN(4K)
+	{
 		*(.multiboot)
 		*(.text)
 	}
-	.rodata BLOCK(4K) : ALIGN(4K) { *(.rodata) }
-	.data BLOCK(4k) : ALIGN(4K) { * (.data) }
-	.bss BLOCK(4K) : ALIGN(4K) { *(COMMON) *(.bss) }
+	.rodata : ALIGN(4K)
+	{
+		*(.rodata)
+	}
+	.data : ALIGN(4K)
+	{
+		*(.data)
+	}
+	.bss : ALIGN(4K)
+	{
+		*(COMMON)
+		*(.bss)
+	}
 }

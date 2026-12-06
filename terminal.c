@@ -38,53 +38,70 @@ void show_history() {
 
 void run_lavander_command(const char* cmd) {
     if (str_eq(cmd, "HELP")) {
-        term_print("COMMANDS: SYSTEM, KTOP, FREE, MAN, HIST");
-        term_print("TOOLS: CALC, NOTES, PSFEP, CLS, HERBA");
-        term_print("GAMES: PAKE, SNAKE, TETRIS, BBTBS");
-        term_print("OTHER: ECHO, DATE, TIME, INFO, CLEAR, EXIT");
+        term_print("SYS   -  OPENS SYSTEM INFORMATION");
+	term_print("KTOP  -  OPENS TERMINAL OPERATION");
+	term_print("MAN   -  OPEN USER DIRECTORY");
+	term_print("HIST  -  OPEN HISTORY OF COMMANDS");
+	term_print("CALS  -  OPEN CALCULATOR TOOL");
+	term_print("NOTE  -  OPEN CONSOLE TEXT EDITOR");
+	term_print("PSFEP -  OPEN PLANET SIMULATION");
+	term_print("CLS   -  OPEN CELL LIFE SIMULATION");
+	term_print("HERBA -  OPEN BOOK ON HERBALISM");
+	term_print("GAMES -  OPEN PANDA PLATORMER GAME");
+	term_print("BBTBS -  OPEN MAIN TERMINAL PAGE");
+	term_print("ECHO  -  REPEAT WORD/S OR SENTENCES");
+        term_print("INFO  -  SHOW INFO ABOUT OS PROJECT");
+	term_print("EXIT  -  EXIT TERMINAL");
     }
-    else if (str_eq(cmd, "CLEAR")) { term_line_count = 0; }
+    else if (str_eq(cmd, "CLEAR")) {
+    term_line_count = 0;
+    }
     else if (str_eq(cmd, "SYSTEM")) {
-        term_print("LAVANDER KERNEL V1.0 - SANDBOX ACTIVE");
-        term_print("OS: PANDA OS | ARCH: X86 32-BIT");
-        term_print("SHELL: LAVANDER SHELL | STATUS: RUNNING");
+    term_print("LAVANDER KERNEL V1.0 - SANDBOX ACTIVE");
+    term_print("OS: PANDA OS | ARCH: X86 32-BIT");
+    term_print("SHELL: LAVANDER SHELL | STATUS: RUNNING");
     }
-    else if (str_eq(cmd, "MAN")) {
-        term_print("=== LAVANDER KERNEL TUTORIAL ===");
-        term_print("1. TYPE COMMANDS IN UPPERCASE.");
-        term_print("2. 'HIST' SHOWS YOUR RECENT COMMANDS.");
-        term_print("3. 'CALC' & 'PSFEP' START TOOLS.");
+    else if (str_eq(cmd, "HIST")) {
+    show_history();
     }
-    else if (str_eq(cmd, "HIST")) { show_history(); }
     else if (str_eq(cmd, "KTOP")) {
-        term_print("LAVANDER MONITOR (FASTFETCH MODE)");
-        term_print("CPU: X86 PROTECTED MODE | GUI: VESA FB");
+    term_print("..........@...........CPU: X86 PROTECTED MODE	");
+    term_print("......@@.@@@.@@.......GUI: VESA FB         	");
+    term_print(".......@@@@@@@........");
+    term_print("........@@@@@.........ONLY FOR x86 SYSTEMS   	");
+    term_print("..........@...........");
+    term_print("......@@..@..@@.......");
+    term_print(".......@@.@.@@........");
+    term_print("........@@@@@.........");
+    term_print(".........@@@..........");
+    term_print("..........@...........");
+    term_print("..........@...........");
+    term_print("..........@...........");
     }
-    else if (str_eq(cmd, "FREE")) {
-        term_print("MEMORY: PANDA OS 32-BIT RAM OK");
-        term_print("FRAMEBUFFER: MAPPED & ACTIVE");
+    else if (str_eq(cmd, "CALC")) {
+    start_calc_term();
     }
-    else if (str_eq(cmd, "DATE")) { term_print("DATE: 03-12-2026"); }
-    else if (str_eq(cmd, "TIME")) { term_print("TIME: SYSTEM CLOCK ACTIVE"); }
-    else if (str_eq(cmd, "CALC")) { start_calc_term(); }
-    else if (str_eq(cmd, "PSFEP")) { start_psfep_term(); }
-    else if (str_eq(cmd, "PAKE") || str_eq(cmd, "SNAKE")) { start_snake_game(); }
+    else if (str_eq(cmd, "PSFEP")) {
+    start_psfep_term();
+    }
     else if (cmd[0] == 'E' && cmd[1] == 'C' && cmd[2] == 'H' && cmd[3] == 'O' && cmd[4] == ' ') {
-        term_print(cmd + 5);
+    term_print(cmd + 5);
     }
     else if (str_eq(cmd, "INFO")) {
-        term_print("PROJECT: LAVANDER KERNEL - PANDA OS");
-        term_print("DEVELOPER: DRAGOMIR PAVLOVIC");
+    term_print("PROJECT:   LAVANDER KERNEL - PANDA OS");
+    term_print("DEVELOPER: DRAGOMIR PAVLOVIC");
+    term_print("PURPOSE:   EDUCATIONAL PROJECT");
+    term_print("LICENCE:   GNU LICENCE 2.0");
     }
     else if (str_eq(cmd, "EXIT") || str_eq(cmd, "LEAVE")) {
-        term_line_count = 0;
-        game_snake_active = 0;
-        app_calc_term_active = 0;
-        app_psfep_term_active = 0;
-        win_terminal_open = 0;
+    term_line_count = 0;
+    game_snake_active = 0;
+    app_calc_term_active = 0;
+    app_psfep_term_active = 0;
+    win_terminal_open = 0;
     }
     else if (cmd[0] != 0) {
-        term_print("INVALID COMMAND. TYPE 'HELP'.");
+    term_print("INVALID COMMAND. TYPE 'HELP'.");
     }
 }
 

@@ -55,11 +55,11 @@ void render_screen() {
     draw_rect(0, 0, width, height, COL_DESKTOP);
 
     if (win_info_open) {
-        draw_3d_box(60, 60, 380, 220, COL_WIN_BG);
-        draw_rect(63, 63, 374, 20, COL_TITLE_BG);
-        draw_text(70, 69, "INFO LICENCE FOR KERNEL AND OS", 0x00FFFFFF);
+        draw_3d_box(60,  60, 380, 220, COL_WIN_BG);
+        draw_rect(63,    63, 374, 20, COL_TITLE_BG);
+        draw_text(70,    69, "INFO LICENCE FOR KERNEL AND OS", 0x00FFFFFF);
         draw_3d_box(420, 65, 16, 16, 0x00C85050);
-        draw_text(424, 69, "X", 0x00FFFFFF);
+        draw_text(424,   69, "X", 0x00FFFFFF);
 
         draw_text(67, 100, "OS: PANDA OS 32-BIT X_86", 0x00000000);
         draw_text(67, 120, "KERNEL: LAVANDER KERNEL", 0x00000000);
@@ -69,19 +69,21 @@ void render_screen() {
 
     if (win_apps_open) {
         draw_3d_box(480, 260, 220, 220, COL_WIN_BG);
-        draw_rect(483, 263, 214, 20, COL_TITLE_BG);
-        draw_text(490, 269, "PROGRAMS", 0x00FFFFFF);
+        draw_rect(483,   263, 214, 20, COL_TITLE_BG);
+        draw_text(490,   269, "PROGRAMS", 0x00FFFFFF);
         draw_3d_box(678, 265, 16, 16, 0x00C85050);
-        draw_text(682, 269, "X", 0x00FFFFFF);
+        draw_text(682,   269, "X", 0x00FFFFFF);
 
         draw_3d_box(495, 295, 190, 32, 0x00E0E0E0);
-        draw_text(510, 307, "1. LAVANDER TERMINAL", 0x006000A0);
+        draw_text(510,   307, "LAVANDER TERMINAL", 0x006000A0);
         draw_3d_box(495, 335, 190, 32, 0x00E0E0E0);
-        draw_text(510, 347, "2. CALCULATOR", 0x00000000);
+        draw_text(510,   347, "CALCULATOR", 0x00000000);
         draw_3d_box(495, 375, 190, 32, 0x00E0E0E0);
-        draw_text(510, 387, "3. NOTES", 0x00000000);
+        draw_text(510,   387, "NOTES", 0x00000000);
         draw_3d_box(495, 415, 190, 32, 0x00E0E0E0);
-        draw_text(510, 427, "4. SNAKE GAME", 0x00000000);
+        draw_text(510,   427, "SNAKE GAME", 0x00000000);
+	draw_3d_box(495, 455, 190, 32, 0x00000000);
+	draw_text(510,   467, "PSFEP", 0x00E0E0E0);
     }
 
     render_terminal_window();
